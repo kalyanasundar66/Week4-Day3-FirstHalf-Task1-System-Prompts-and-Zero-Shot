@@ -4,21 +4,21 @@
 
 This project demonstrates how system prompts influence the performance of a Large Language Model (LLM) in a customer-support ticket classification task.
 
-A customer-support classifier is built using the Google Gemini API. It classifies customer tickets into predefined categories and assigns a priority level.
+A customer-support classifier is developed using the Google Gemini API. It classifies customer tickets into predefined categories and assigns a priority level.
 
-The experiment uses three versions of system prompts to understand how removing output-format instructions and constraints affects classification accuracy.
+The experiment evaluates three versions of system prompts to understand how removing output-format instructions and constraints affects classification accuracy.
 
-The same 10 customer-support tickets are evaluated against all three prompt versions.
+The same 10 customer-support tickets are evaluated using all three prompt versions.
 
 ## Objectives
 
 - Understand system prompts and zero-shot prompting.
-- Create a structured system prompt with Role, Task, Tone, Constraints and Output Format.
-- Classify 10 customer-support tickets without providing examples.
-- Experiment with different system prompt versions.
-- Compare predicted categories and priorities against expected labels.
-- Calculate classification accuracy for each prompt version.
-- Maintain prompt versions using separate text files.
+- Design a system prompt containing Role, Task, Tone, Constraints, and Output Format.
+- Create 10 customer-support tickets with manually defined expected labels.
+- Classify tickets without providing examples (zero-shot classification).
+- Compare three system prompt versions.
+- Calculate classification accuracy for each version.
+- Store prompts in versioned files and maintain the project using Git and GitHub.
 
 ## Technologies Used
 
@@ -31,7 +31,7 @@ The same 10 customer-support tickets are evaluated against all three prompt vers
 | JSON | Customer ticket storage |
 | CSV | Prediction results |
 | python-dotenv | API key management |
-| Git & GitHub | Version control |
+| Git and GitHub | Version control |
 
 ## Project Structure
 
@@ -51,48 +51,38 @@ System Prompts and Zero-Shot/
 ├── tickets.json
 ├── requirements.txt
 ├── .env
-├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
+**Note:** The `.env` file contains the private Gemini API key and must not be uploaded to GitHub.
+
 ## Task 1: System Prompt Design
 
-A system prompt defines the role, instructions and expected behavior of an LLM.
+A system prompt defines the role, instructions, behavior, and expected response of an LLM.
 
 ### V1 – Full System Prompt
 
-The first version includes all five required components:
+The first version contains all five required components:
 
 1. **Role:** Defines the model as an experienced customer-support ticket classifier.
-2. **Task:** Classifies customer tickets into a category and priority.
-3. **Tone:** Maintains a neutral, concise and professional response.
-4. **Constraints:** Defines classification rules and priority guidelines.
-5. **Output Format:** Requires the model to return a structured JSON response.
-
-The model uses the following categories:
-
-- Billing
-- Technical
-- Account
-- Shipping
-- Refund
-- Other
-
-Priority levels:
-
-- Low
-- Medium
-- High
-- Urgent
+2. **Task:** Instructs the model to identify the best-fit category and priority.
+3. **Tone:** Requires neutral, concise, and professional responses.
+4. **Constraints:** Provides classification rules, allowed labels, and priority definitions.
+5. **Output Format:** Requires the model to return a JSON response with exactly two keys: `category` and `priority`.
 
 ### V2 – Without Output Format
 
 The second version removes only the Output Format section from V1.
 
-The Role, Task, Tone and Constraints remain unchanged.
+The following sections remain unchanged:
 
-The model is allowed to respond without a prescribed JSON structure.
+- Role
+- Task
+- Tone
+- Constraints
+
+The model can now provide its classification without being restricted to the specified JSON output structure.
 
 ### V3 – Without Constraints
 
@@ -104,24 +94,48 @@ It retains:
 - Task
 - Tone
 
-This version evaluates classification behavior with fewer explicit instructions.
+This experiment evaluates how removing explicit classification rules and priority guidelines affects the model's predictions.
+
+### Prompt Version Comparison
+
+| Component | V1 | V2 | V3 |
+|---|:---:|:---:|:---:|
+| Role | Yes | Yes | Yes |
+| Task | Yes | Yes | Yes |
+| Tone | Yes | Yes | Yes |
+| Constraints | Yes | Yes | No |
+| Output Format | Yes | No | No |
+
+Only one prompt component is removed at each stage to make the comparison controlled.
 
 ## Task 2: Zero-Shot Classification
 
 Zero-shot prompting means asking an LLM to perform a task without providing worked examples in the prompt.
 
-In this experiment, 10 customer-support tickets were created.
+In this experiment, 10 customer-support tickets were created and stored in `tickets.json`.
 
 Each ticket was classified using all three system prompt versions.
 
-The model predicted:
+The model predicts two values:
 
 - Customer-support category
 - Ticket priority
 
-The predictions were compared against manually defined expected labels.
+### Classification Categories
 
-A prediction was considered correct only when both the category and priority matched.
+- Billing
+- Technical
+- Account
+- Shipping
+- Refund
+- Other
+
+### Priority Levels
+
+- Low
+- Medium
+- High
+- Urgent
 
 ### Customer-Support Ticket Dataset
 
@@ -138,45 +152,54 @@ A prediction was considered correct only when both the category and priority mat
 | T09 | Shipping | Low |
 | T10 | Technical | Urgent |
 
-Total tickets: 10.
+Total tickets: **10**
+
+Total classification runs: **30** (10 tickets × 3 prompt versions).
 
 ## Task 3: Experimental Results
 
-All three prompt versions were executed using the same Gemini model and the same 10 customer-support tickets.
+All three prompt versions were evaluated using:
+
+- The same 10 customer-support tickets.
+- The same manually defined expected labels.
+- The same Gemini model: `gemini-3.5-flash-lite`.
+- The same classification and accuracy calculation logic.
+
+A prediction is considered correct only when both the predicted category and priority match the expected labels.
 
 ### Accuracy Comparison
 
 | Prompt Version | Correct | Incorrect | Accuracy |
 |---|---:|---:|---:|
 | V1 – Full Prompt | 8 | 2 | 80% |
-| V2 – Without Output Format | 9 | 1 | 90% |
-| V3 – Without Constraints | 9 | 1 | 90% |
+| V2 – Without Output Format | 8 | 2 | 80% |
+| V3 – Without Constraints | 7 | 3 | 70% |
 
 ### Accuracy Visualization
 
 ```text
 V1 | ████████░░ 80%
-V2 | █████████░ 90%
-V3 | █████████░ 90%
+V2 | ████████░░ 80%
+V3 | ███████░░░ 70%
 ```
 
 ### Accuracy Calculation
 
-Accuracy is calculated using:
+Formula:
 
-Accuracy = (Correct Predictions / Total Predictions) × 100
+**Accuracy = (Correct Predictions / Total Predictions) × 100**
 
-**V1:**
+**V1 – Full Prompt**
 
-(8 / 10) × 100 = 80%
+(8 / 10) × 100 = **80%**
 
-**V2:**
+**V2 – Without Output Format**
 
-(9 / 10) × 100 = 90%
+(8 / 10) × 100 = **80%**
 
-**V3:**
+**V3 – Without Constraints**
 
-(9 / 10) × 100 = 90%
+(7 / 10) × 100 = **70%**
 
 ## Task 4: Prediction Analysis
 
@@ -191,69 +214,80 @@ Incorrect predictions:
 | T05 | Refund, High | Refund, Medium |
 | T07 | Account, Low | Other, Low |
 
-Accuracy: 80%.
+Accuracy: **80%**
 
 ### V2 – Without Output Format
 
-Correct predictions: 9 out of 10.
+Correct predictions: 8 out of 10.
 
-Incorrect prediction:
+Incorrect predictions:
 
 | Ticket | Predicted | Expected |
 |---|---|---|
 | T05 | Refund, High | Refund, Medium |
+| T07 | Account, Low | Other, Low |
 
-Accuracy: 90%.
+Accuracy: **80%**
 
 ### V3 – Without Constraints
 
-Correct predictions: 9 out of 10.
+Correct predictions: 7 out of 10.
 
-Incorrect prediction:
+Incorrect predictions:
 
 | Ticket | Predicted | Expected |
 |---|---|---|
+| T06 | Account, High | Account, Urgent |
 | T07 | Account, Low | Other, Low |
+| T08 | Technical, Urgent | Technical, High |
 
-Accuracy: 90%.
+Accuracy: **70%**
 
 ## Task 5: Observations and Findings
 
-1. V1 achieved 80% accuracy with the complete system prompt.
-2. V2 achieved 90% accuracy after removing the output-format instructions.
-3. V3 also achieved 90% accuracy after removing constraints.
-4. V2 and V3 performed better than V1 on this particular dataset.
+1. V1 achieved 80% accuracy using the complete system prompt.
+2. V2 also achieved 80% accuracy after removing the output-format instructions.
+3. V3 achieved 70% accuracy after removing the constraints.
+4. Removing the output format did not change the overall accuracy in this experiment.
+5. Removing constraints reduced accuracy by 10 percentage points compared with V1 and V2.
 
 ### Key Observations
 
-- Removing the output-format instructions improved the measured accuracy in this experiment.
-- Removing constraints did not provide any additional accuracy improvement.
-- T05 was consistently misclassified in V1 and V2.
-- T07 was misclassified in V1 and V3.
-- Prompt instructions influenced the model's classification behavior.
+- V1 and V2 produced the same number of correct predictions.
+- Removing the output-format requirement changed the response style from structured JSON to text, but did not improve classification accuracy.
+- V3 produced more classification errors after removing explicit priority and category guidelines.
+- T07 was incorrectly classified in all three versions.
+- T05 was incorrectly classified in V1 and V2.
+- T06 and T08 were incorrectly classified in V3.
 
-These results are specific to the selected model and 10-ticket dataset. A larger dataset and repeated experiments would be needed to establish more general conclusions.
+### Main Finding
+
+The experiment suggests that explicit constraints can help guide a language model when classifying customer-support tickets, particularly when deciding priority levels.
+
+However, these findings are limited to the selected Gemini model and the 10-ticket dataset. A larger dataset and repeated experiments would be necessary to draw broader conclusions.
 
 ## Task 6: Implementation Details
 
-The project uses Python to connect to the Gemini API.
+The project uses Python and the Google Gemini API to perform classification.
 
-The main program performs the following steps:
+The `main.py` program follows these steps:
 
 1. Loads API credentials from the `.env` file.
 2. Reads 10 customer-support tickets from `tickets.json`.
-3. Loads each system prompt from the `prompts/` directory.
-4. Sends tickets to the Gemini model for classification.
-5. Extracts the predicted category and priority.
-6. Compares predictions against expected labels.
+3. Loads the system prompts from the `prompts/` directory.
+4. Sends each ticket to Gemini using the selected system prompt.
+5. Extracts the predicted category and priority from the response.
+6. Compares the predictions with the manually defined expected labels.
 7. Calculates accuracy for each prompt version.
-8. Saves predictions and accuracy summaries.
+8. Saves all predictions and accuracy summaries.
 
-A 5-second delay is included between API requests to help manage the Gemini free-tier request rate.
+The model is configured with `temperature=0` to reduce randomness.
+
+A 5-second delay is included between API requests to help manage the Gemini API request rate.
 
 ## Task 7: Generated Results
 
-After successful execution, the program generates two result files.
+After successfully executing `main.py`, the program generates two result files.
 
 ### predictions.csv
 
@@ -274,10 +308,11 @@ Contains the final accuracy comparison:
 
 ```text
 System Prompts and Zero-Shot Results
+========================================
 
 V1: 8/10 (80.00%)
-V2: 9/10 (90.00%)
-V3: 9/10 (90.00%)
+V2: 8/10 (80.00%)
+V3: 7/10 (70.00%)
 ```
 
 ## Installation and Execution
@@ -285,29 +320,29 @@ V3: 9/10 (90.00%)
 ### Prerequisites
 
 - Python 3.10 or above
-- VS Code
+- Visual Studio Code
 - Google account
 - Gemini API key
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/kalyanasundar66/Week4-Day3-FirstHalf-Task1-System-Prompts-and-Zero-Shot.git
 ```
 
-Navigate into the project folder:
+Navigate into the cloned project:
 
 ```bash
-cd System-Prompts-and-Zero-Shot
+cd Week4-Day3-FirstHalf-Task1-System-Prompts-and-Zero-Shot
 ```
 
-### Step 2: Create Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate it on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -321,7 +356,9 @@ pip install -r requirements.txt
 
 ### Step 4: Configure Gemini API
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root directory.
+
+Add your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
@@ -332,7 +369,7 @@ Get an API key from:
 
 https://aistudio.google.com/apikey
 
-Keep your API key private. Never upload `.env` to GitHub.
+**Important:** Never upload your `.env` file or expose your API key in GitHub.
 
 ### Step 5: Run the Project
 
@@ -340,9 +377,9 @@ Keep your API key private. Never upload `.env` to GitHub.
 python main.py
 ```
 
-### Step 6: View Results
+### Step 6: View the Results
 
-After successful execution, check:
+After execution, open:
 
 ```text
 results/predictions.csv
@@ -351,15 +388,24 @@ results/accuracy_summary.txt
 
 ## Final Conclusion
 
-This project demonstrates the importance of system prompts in zero-shot classification.
+This project demonstrates how system prompts influence zero-shot classification performance in a Large Language Model.
 
-Three system prompt versions were evaluated using 10 customer-support tickets and the Google Gemini API.
+Three prompt versions were evaluated using 10 customer-support tickets and the Google Gemini API.
 
-The full prompt (V1) achieved 80% accuracy, while V2 and V3 both achieved 90%.
+The full system prompt (V1) achieved 80% accuracy. Removing the output-format instructions (V2) maintained the same 80% accuracy. Removing constraints (V3) reduced accuracy to 70%.
 
-The experiment shows that changing prompt instructions can influence the classification results of an LLM. However, the results also demonstrate that removing instructions does not always lead to better performance.
+The results demonstrate that output formatting primarily influenced the response structure in this experiment, while explicit constraints helped guide classification decisions.
 
-Overall, this experiment provided practical experience with system prompt design, zero-shot classification, prompt versioning, API integration and accuracy evaluation.
+Overall, this project provided practical experience in:
+
+- System prompt design
+- Zero-shot classification
+- Prompt versioning
+- LLM API integration
+- Prediction evaluation
+- Accuracy calculation
+- Python programming
+- Git and GitHub
 
 ## Skills Demonstrated
 
@@ -377,6 +423,6 @@ Overall, this experiment provided practical experience with system prompt design
 
 ---
 
-**Project Status:** Completed Successfully
+**Project Status:** Experiment completed successfully
 
-**Experiment Results:** V1 – 80% | V2 – 90% | V3 – 90%
+**Final Recorded Results:** V1 – 80% | V2 – 80% | V3 – 70%
