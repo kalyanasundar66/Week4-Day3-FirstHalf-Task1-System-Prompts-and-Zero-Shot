@@ -249,12 +249,6 @@ Accuracy: **70%**
 
 ## Task 5: Observations and Findings
 
-1. V1 achieved 80% accuracy using the complete system prompt.
-2. V2 also achieved 80% accuracy after removing the output-format instructions.
-3. V3 achieved 70% accuracy after removing the constraints.
-4. Removing the output format did not change the overall accuracy in this experiment.
-5. Removing constraints reduced accuracy by 10 percentage points compared with V1 and V2.
-
 ### Key Observations
 
 - V1 and V2 both achieved 80% accuracy, showing that removing the output-format requirement did not change classification correctness in this experiment.
@@ -439,4 +433,4 @@ Overall, this project provided practical experience in:
 
 **Project Status:** Experiment completed successfully
 
-**Final Recorded Results:** V1 – 80% | V2 – 80% | V3 – 70%
+**Final Recorded Results:** V1 – 80% | V2 – 80% | V3 – 70%  
