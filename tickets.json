@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T01",
+    "text": "I was charged twice for my monthly subscription today. Please reverse the extra charge because my bank balance is now too low to pay another bill.",
+    "expected_category": "Billing",
+    "expected_priority": "High"
+  },
+  {
+    "id": "T02",
+    "text": "The app closes every time I tap the Reports tab. I have restarted my phone and reinstalled the app, but it still crashes.",
+    "expected_category": "Technical",
+    "expected_priority": "High"
+  },
+  {
+    "id": "T03",
+    "text": "I forgot my password and the reset email has not arrived. I need help signing in.",
+    "expected_category": "Account",
+    "expected_priority": "Medium"
+  },
+  {
+    "id": "T04",
+    "text": "My package was expected yesterday and the tracking page has not updated for four days. It contains materials I need for tomorrow's event.",
+    "expected_category": "Shipping",
+    "expected_priority": "High"
+  },
+  {
+    "id": "T05",
+    "text": "I returned the headphones two weeks ago. The return tracking says delivered, but I still have not received my refund.",
+    "expected_category": "Refund",
+    "expected_priority": "Medium"
+  },
+  {
+    "id": "T06",
+    "text": "Someone has changed the email address on my account and I did not make that change. I can still access the account right now.",
+    "expected_category": "Account",
+    "expected_priority": "Urgent"
+  },
+  {
+    "id": "T07",
+    "text": "Could you tell me whether your annual plan includes family sharing? I am comparing plans before subscribing.",
+    "expected_category": "Other",
+    "expected_priority": "Low"
+  },
+  {
+    "id": "T08",
+    "text": "The checkout page shows a blank screen for every payment method. I cannot place my order at all.",
+    "expected_category": "Technical",
+    "expected_priority": "High"
+  },
+  {
+    "id": "T09",
+    "text": "Please update the delivery instructions to leave the parcel at the reception desk. The order has not shipped yet.",
+    "expected_category": "Shipping",
+    "expected_priority": "Low"
+  },
+  {
+    "id": "T10",
+    "text": "The service is completely unavailable for me and displays a system outage message. I cannot access any feature.",
+    "expected_category": "Technical",
+    "expected_priority": "Urgent"
+  }
+]
