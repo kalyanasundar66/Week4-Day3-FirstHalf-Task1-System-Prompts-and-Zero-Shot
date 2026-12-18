@@ -231,6 +231,8 @@ Incorrect predictions:
 
 Accuracy: **80%**
 
+The evaluation code supports both JSON and plain-text responses. When JSON parsing is unsuccessful, the scorer uses regular expressions to extract the predicted category and priority from the plain-text response. This may explain why V2 maintained the same 80% accuracy as V1 despite removing the output-format requirement.
+
 ### V3 – Without Constraints
 
 Correct predictions: 7 out of 10.
@@ -252,8 +254,6 @@ Accuracy: **70%**
 3. V3 achieved 70% accuracy after removing the constraints.
 4. Removing the output format did not change the overall accuracy in this experiment.
 5. Removing constraints reduced accuracy by 10 percentage points compared with V1 and V2.
-
-### Key Observations
 
 ### Key Observations
 
