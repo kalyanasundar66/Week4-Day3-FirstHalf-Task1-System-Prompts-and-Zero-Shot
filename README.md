@@ -84,6 +84,8 @@ The following sections remain unchanged:
 
 The model can now provide its classification without being restricted to the specified JSON output structure.
 
+In this experiment, V1 returned JSON responses, while V2 returned plain-text responses such as "Category: Billing Priority: High". Although the response structure changed, both versions achieved the same classification accuracy of 80%.
+
 ### V3 – Without Constraints
 
 The third version removes the Constraints section from V2.
@@ -253,12 +255,24 @@ Accuracy: **70%**
 
 ### Key Observations
 
-- V1 and V2 produced the same number of correct predictions.
-- Removing the output-format requirement changed the response style from structured JSON to text, but did not improve classification accuracy.
-- V3 produced more classification errors after removing explicit priority and category guidelines.
-- T07 was incorrectly classified in all three versions.
-- T05 was incorrectly classified in V1 and V2.
-- T06 and T08 were incorrectly classified in V3.
+### Key Observations
+
+- V1 and V2 both achieved 80% accuracy, showing that removing the output-format requirement did not change classification correctness in this experiment.
+- V1 returned structured JSON responses, whereas V2 returned plain-text classification responses.
+- Removing the output format changed the response structure and parsing requirements, but did not improve or reduce the measured accuracy.
+- V3 achieved 70% accuracy after removing the constraints, indicating that explicit classification and priority guidelines helped the model in this experiment.
+- T05 and T07 were incorrectly classified in both V1 and V2.
+- T07 was also incorrectly classified in V3.
+- T06 and T08 received incorrect priority predictions in V3.
+
+### Analysis of Repeated Errors
+
+- **T05:** The model predicted High priority, while the expected priority was Medium. The ticket describes a delayed refund, which may lead to different interpretations of urgency.
+- **T07:** The model classified a general plan enquiry as Account instead of Other. This highlights possible ambiguity in category selection.
+- **T06:** Without constraints in V3, the model assigned High instead of Urgent to a suspected account compromise.
+- **T08:** Without constraints in V3, the model assigned Urgent instead of High to a checkout problem.
+
+These observations are specific to this 10-ticket dataset and should not be treated as general conclusions about all language models.
 
 ### Main Finding
 
