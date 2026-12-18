@@ -5,27 +5,27 @@ v1,T03,Account,Medium,Account,Medium,True,"{   ""category"": ""Account"",   ""pr
 v1,T04,Shipping,High,Shipping,High,True,"{   ""category"": ""Shipping"",   ""priority"": ""High"" }"
 v1,T05,Refund,High,Refund,Medium,False,"{   ""category"": ""Refund"",   ""priority"": ""High"" }"
 v1,T06,Account,Urgent,Account,Urgent,True,"{   ""category"": ""Account"",   ""priority"": ""Urgent"" }"
-v1,T07,Account,Low,Other,Low,False,"{   ""category"": ""Account"",   ""priority"": ""Low"" }"
+v1,T07,Other,Low,Other,Low,True,"{   ""category"": ""Other"",   ""priority"": ""Low"" }"
 v1,T08,Technical,High,Technical,High,True,"{   ""category"": ""Technical"",   ""priority"": ""High"" }"
 v1,T09,Shipping,Low,Shipping,Low,True,"{   ""category"": ""Shipping"",   ""priority"": ""Low"" }"
 v1,T10,Technical,Urgent,Technical,Urgent,True,"{   ""category"": ""Technical"",   ""priority"": ""Urgent"" }"
 v2,T01,Billing,High,Billing,High,True,Category: Billing Priority: High
 v2,T02,Technical,High,Technical,High,True,Category: Technical Priority: High
 v2,T03,Account,Medium,Account,Medium,True,Category: Account Priority: Medium
-v2,T04,Shipping,High,Shipping,High,True,Category: Shipping Priority: High
-v2,T05,Refund,High,Refund,Medium,False,**Category:** Refund **Priority:** High
-v2,T06,Account,Urgent,Account,Urgent,True,Category: Account Priority: Urgent
-v2,T07,Other,Low,Other,Low,True,Category: Other Priority: Low
+v2,T04,Shipping,High,Shipping,High,True,**Category:** Shipping **Priority:** High
+v2,T05,Refund,High,Refund,Medium,False,Category: Refund Priority: High
+v2,T06,Account,Urgent,Account,Urgent,True,**Category:** Account **Priority:** Urgent
+v2,T07,Account,Low,Other,Low,False,Category: Account Priority: Low
 v2,T08,Technical,High,Technical,High,True,Category: Technical Priority: High
 v2,T09,Shipping,Low,Shipping,Low,True,Category: Shipping Priority: Low
 v2,T10,Technical,Urgent,Technical,Urgent,True,Category: Technical Priority: Urgent
-v3,T01,Billing,High,Billing,High,True,**Category:** Billing **Priority:** High
-v3,T02,Technical,High,Technical,High,True,**Category:** Technical   **Priority:** High
-v3,T03,Account,Medium,Account,Medium,True,Category: Account Priority: Medium
-v3,T04,Shipping,High,Shipping,High,True,**Category:** Shipping   **Priority:** High
-v3,T05,Refund,Medium,Refund,Medium,True,**Category:** Refund **Priority:** Medium
-v3,T06,Account,Urgent,Account,Urgent,True,Category: Account Priority: Urgent
-v3,T07,Account,Low,Other,Low,False,**Category:** Account   **Priority:** Low
-v3,T08,Technical,High,Technical,High,True,**Category:** Technical   **Priority:** High
-v3,T09,Shipping,Low,Shipping,Low,True,Category: Shipping   Priority: Low
-v3,T10,Technical,Urgent,Technical,Urgent,True,Category: Technical Priority: Urgent
+v3,T01,Billing,High,Billing,High,True,Category: Billing Priority: High
+v3,T02,Technical,High,Technical,High,True,Category: Technical Priority: High
+v3,T03,Account,Medium,Account,Medium,True,**Category:** Account   **Priority:** Medium
+v3,T04,Shipping,High,Shipping,High,True,Category: Shipping Priority: High
+v3,T05,Refund,Medium,Refund,Medium,True,Category: Refund Priority: Medium
+v3,T06,Account,High,Account,Urgent,False,**Category:** Account **Priority:** High
+v3,T07,Account,Low,Other,Low,False,Category: Account   Priority: Low
+v3,T08,Technical,Urgent,Technical,High,False,Category: Technical   Priority: Urgent
+v3,T09,Shipping,Low,Shipping,Low,True,**Category:** Shipping **Priority:** Low
+v3,T10,Technical,Urgent,Technical,Urgent,True,**Category:** Technical **Priority:** Urgent
